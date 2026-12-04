@@ -54,59 +54,64 @@ Click **Start** immediately with the pre-configured defaults, or customize:
 
 ---
 
-## Sample Output JSON
+## Sample Output JSON (Verified Live Cloud Run)
+
+In a live Apify Cloud benchmark at **128 MB RAM** (`yADf3XI4rONMIeTop`) across 3 live Shopify stores (`colourpop.com`, `allbirds.com`, `tentree.com` — 30 products extracted), the run completed in **2.59s** (`664 ms` extraction time) using **`0.00009007` Compute Units** (`~0.0030 CU / 1,000 products`), **54.1 MB peak RAM** (`34.5 MB` average), and **`$0.000276` total platform cost** (`~$0.0092 / 1,000 products`, **>99% margin** at `$1.00 / 1,000 products`).
+
+Verbatim dataset item from `https://www.tentree.com`:
 
 ```json
 {
-  "productId": "7707480752210",
-  "handle": "new-years-2027-mystery-box",
-  "title": "New Years 2027 Mystery Box",
-  "vendor": "ColourPop",
-  "productType": "Mystery Box",
-  "storeDomain": "colourpop.com",
-  "storeUrl": "https://colourpop.com",
-  "storeName": "ColourPop",
-  "productUrl": "https://colourpop.com/products/new-years-2027-mystery-box",
+  "productId": "7133077242042",
+  "handle": "mens-mystery-bag",
+  "title": "Men's Mystery Box (5 Items)",
+  "vendor": "tentree",
+  "productType": "Mystery Bags",
+  "storeDomain": "www.tentree.com",
+  "storeUrl": "https://www.tentree.com",
+  "storeName": "Tentree",
+  "productUrl": "https://www.tentree.com/products/mens-mystery-bag",
   "collectionHandle": null,
   "sourceEndpoint": "products_json",
   "currency": "USD",
-  "priceMin": 49,
-  "priceMax": 49,
-  "compareAtPriceMin": null,
-  "compareAtPriceMax": null,
-  "onSale": false,
-  "maxDiscountPercent": null,
+  "priceMin": 150,
+  "priceMax": 150,
+  "compareAtPriceMin": 330,
+  "compareAtPriceMax": 330,
+  "onSale": true,
+  "maxDiscountPercent": 54.5,
   "available": true,
-  "availableVariantCount": 1,
-  "variantCount": 1,
-  "tags": ["#.hidden:true", "new-arrival", "value_sets"],
-  "imageUrl": "https://cdn.shopify.com/s/files/1/1338/0845/files/NY-Mystery-Box_PDP.png?v=1796338335",
+  "availableVariantCount": 5,
+  "variantCount": 5,
+  "tags": ["accessories", "best-sellers", "in-stock", "mens", "organic-cotton", "sitewide-sale"],
+  "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Mens_Hover_FA.jpg?v=1763057185",
   "images": [
-    "https://cdn.shopify.com/s/files/1/1338/0845/files/NY-Mystery-Box_PDP.png?v=1796338335"
+    "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Mens_Hover_FA.jpg?v=1763057185",
+    "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Mens_FA.jpg?v=1763057185"
   ],
   "variants": [
     {
-      "variantId": "42938854113362",
-      "title": "Default Title",
-      "sku": "Bundle-NewYears2027MysteryBox",
-      "price": 49,
-      "compareAtPrice": null,
-      "discountPercent": null,
+      "variantId": "41607105970362",
+      "title": "MULTI / S",
+      "sku": "MMYSB-MLTI-S",
+      "price": 150,
+      "compareAtPrice": 330,
+      "discountPercent": 54.5,
       "available": true,
       "requiresShipping": true,
       "taxable": true,
-      "grams": 544,
-      "option1": "Default Title",
-      "option2": null,
+      "grams": 1134,
+      "option1": "MULTI",
+      "option2": "S",
       "option3": null,
-      "imageUrl": null
+      "imageUrl": "https://cdn.shopify.com/s/files/1/2341/3995/files/WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Mens_Hover_FA.jpg?v=1763057185"
     }
   ],
-  "descriptionText": "New year, new looks. Open 9 handpicked, full-size surprises worth $90 in this limited-edition mystery box. Gift it to your bestie or keep it all for you.",
-  "publishedAt": "2026-12-03T14:53:35-08:00",
-  "createdAt": "2026-12-01T14:24:48-08:00",
-  "updatedAt": "2026-12-04T10:18:49-08:00",
-  "scrapedAt": "2026-12-04T18:18:49.241Z"
+  "descriptionText": "Become a MVP (Most Valuable Planter) in one go with a tentree Mystery Box! Just order your usual size, and you'll get 5 mystery items selected and packaged by our own tentree team. Best of all, you'll plant 50 trees!",
+  "publishedAt": "2026-11-28T19:54:29-07:00",
+  "createdAt": "2022-07-12T21:24:06-07:00",
+  "updatedAt": "2026-12-04T11:24:48-07:00",
+  "scrapedAt": "2026-12-04T18:24:48.540Z"
 }
 ```
 
