@@ -1,0 +1,74 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "productId": { "type": "string", "title": "Product ID" },
+      "handle": { "type": "string", "title": "Handle" },
+      "title": { "type": "string", "title": "Title" },
+      "vendor": { "type": ["string", "null"], "title": "Vendor" },
+      "productType": { "type": ["string", "null"], "title": "Product Type" },
+      "storeDomain": { "type": "string", "title": "Store Domain" },
+      "storeUrl": { "type": "string", "title": "Store URL" },
+      "storeName": { "type": ["string", "null"], "title": "Store Name" },
+      "productUrl": { "type": "string", "title": "Product URL" },
+      "collectionHandle": { "type": ["string", "null"], "title": "Collection Handle" },
+      "sourceEndpoint": { "type": "string", "title": "Source Endpoint" },
+      "currency": { "type": ["string", "null"], "title": "Currency" },
+      "priceMin": { "type": ["number", "null"], "title": "Min Price" },
+      "priceMax": { "type": ["number", "null"], "title": "Max Price" },
+      "compareAtPriceMin": { "type": ["number", "null"], "title": "Compare-At Min" },
+      "compareAtPriceMax": { "type": ["number", "null"], "title": "Compare-At Max" },
+      "onSale": { "type": "boolean", "title": "On Sale" },
+      "maxDiscountPercent": { "type": ["number", "null"], "title": "Max Discount %" },
+      "available": { "type": "boolean", "title": "In Stock" },
+      "availableVariantCount": { "type": "integer", "title": "Available Variants" },
+      "variantCount": { "type": "integer", "title": "Total Variants" },
+      "tags": { "type": "array", "title": "Tags" },
+      "imageUrl": { "type": ["string", "null"], "title": "Primary Image" },
+      "images": { "type": "array", "title": "Images" },
+      "variants": { "type": "array", "title": "Variants" },
+      "descriptionText": { "type": ["string", "null"], "title": "Description" },
+      "publishedAt": { "type": ["string", "null"], "title": "Published At" },
+      "createdAt": { "type": ["string", "null"], "title": "Created At" },
+      "updatedAt": { "type": ["string", "null"], "title": "Updated At" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Shopify Catalog & Price Monitor",
+      "transformation": {
+        "fields": [
+          "storeDomain",
+          "title",
+          "vendor",
+          "currency",
+          "priceMin",
+          "compareAtPriceMin",
+          "onSale",
+          "maxDiscountPercent",
+          "available",
+          "variantCount",
+          "productUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeDomain": { "label": "Store", "format": "text" },
+          "title": { "label": "Product", "format": "text" },
+          "vendor": { "label": "Vendor", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "priceMin": { "label": "Price", "format": "number" },
+          "compareAtPriceMin": { "label": "Compare At", "format": "number" },
+          "onSale": { "label": "On Sale", "format": "boolean" },
+          "maxDiscountPercent": { "label": "Discount %", "format": "number" },
+          "available": { "label": "In Stock", "format": "boolean" },
+          "variantCount": { "label": "Variants", "format": "number" },
+          "productUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Shopify Public Catalog & Price Monitor Input",
+  "description": "Extract full product catalogs, variant pricing, compare-at-price discounts, stock availability, tags, vendor, and images from public Shopify stores using zero-browser HTTP JSON endpoints.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store or Collection URLs",
+      "type": "array",
+      "description": "List of Shopify store domains, store URLs, or collection URLs (e.g. allbirds.com, https://www.tentree.com, https://www.brooklinen.com/collections/best-sellers-shop). Normalized and deduplicated automatically.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com",
+        "https://www.tentree.com",
+        "https://colourpop.com"
+      ],
+      "default": [
+        "https://www.allbirds.com",
+        "https://www.tentree.com",
+        "https://colourpop.com"
+      ],
+      "sectionCaption": "1. Target Shopify Stores",
+      "sectionDescription": "Provide store domains, full HTTPS URLs, or specific /collections/<handle> URLs. Duplicates are merged automatically."
+    },
+    "collectionHandle": {
+      "title": "Collection Handle Filter (Optional)",
+      "type": "string",
+      "description": "Optional collection handle (e.g. 'mens', 'sale', 'best-sellers') or collection URL path to fetch only /collections/<handle>/products.json across target stores.",
+      "editor": "textfield"
+    },
+    "maxProducts": {
+      "title": "Max Products (Total Cost Cap)",
+      "type": "integer",
+      "description": "Maximum total unique products to extract across all stores. Acts as a strict Pay-Per-Event spending cap ($0.001 / product).",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store (Optional)",
+      "type": "integer",
+      "description": "Optional per-store cap so a single large catalog does not exhaust maxProducts before other stores are scraped.",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "availableOnly": {
+      "title": "In-Stock Products Only",
+      "type": "boolean",
+      "description": "Only output products where at least one variant is currently available in stock.",
+      "default": false,
+      "sectionCaption": "2. Filtering & Pricing Rules",
+      "sectionDescription": "Filter extracted products before pushing to the dataset and charging PPE events."
+    },
+    "onSaleOnly": {
+      "title": "On-Sale / Discounted Only",
+      "type": "boolean",
+      "description": "Only output products where at least one variant has compare_at_price higher than price.",
+      "default": false
+    },
+    "searchQuery": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against product title, vendor, productType, handle, or tags.",
+      "editor": "textfield"
+    },
+    "tagsFilter": {
+      "title": "Tags Filter (Optional)",
+      "type": "array",
+      "description": "Only output products containing at least one matching tag (case-insensitive).",
+      "editor": "stringList"
+    },
+    "includeVariants": {
+      "title": "Include Detailed Variants Array",
+      "type": "boolean",
+      "description": "Include per-variant pricing, compareAtPrice, discountPercent, SKU, options, and availability. Disable for ultra-compact MCP/LLM context payloads.",
+      "default": true,
+      "sectionCaption": "3. Output & Performance Controls",
+      "sectionDescription": "Tune payload size, sitemap fallback, concurrency, and rate-limit backoff."
+    },
+    "includeDescription": {
+      "title": "Include Clean Product Description",
+      "type": "boolean",
+      "description": "Strip HTML from body_html into clean plain text capped at maxDescriptionChars.",
+      "default": true
+    },
+    "maxDescriptionChars": {
+      "title": "Max Description Characters",
+      "type": "integer",
+      "description": "Maximum character length for descriptionText (0 omits text).",
+      "default": 800,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "includeCollectionsList": {
+      "title": "Fetch Store Collections Metadata",
+      "type": "boolean",
+      "description": "Query /collections.json per store and record top collection handles and product counts in RUN_SUMMARY.",
+      "default": false
+    },
+    "useSitemapFallback": {
+      "title": "Enable Sitemap XML Fallback",
+      "type": "boolean",
+      "description": "If /products.json is disabled or returns 403/404, probe /sitemap_products_1.xml and per-product JSON endpoints.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Store Concurrency",
+      "type": "integer",
+      "description": "Maximum number of Shopify stores queried in parallel.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Strict HTTP timeout per request in milliseconds.",
+      "default": 15000,
+      "minimum": 3000,
+      "maximum": 30000
+    }
+  },
+  "required": ["storeUrls"]
+}

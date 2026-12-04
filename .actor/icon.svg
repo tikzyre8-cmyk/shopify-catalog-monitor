@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- Bag Handle -->
+  <path d="M46 42v-8a18 18 0 0 1 36 0v8" fill="none" stroke="url(#bag)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Shopping Bag Body -->
+  <path d="M28 42h72l-6 58a8 8 0 0 1-8 7H42a8 8 0 0 1-8-7L28 42z" fill="#0F172A" stroke="url(#bag)" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Price Monitor Pulse Line inside Bag -->
+  <path d="M40 76h12l7-14 9 24 8-16 6 6h10" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Discount / Tag Accent Dot -->
+  <circle cx="94" cy="42" r="10" fill="#10B981" stroke="#0F172A" stroke-width="3.5"/>
+  <path d="M90.5 42l2.5 2.5 4.8-5" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
