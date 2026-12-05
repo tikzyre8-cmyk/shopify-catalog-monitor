@@ -16,6 +16,16 @@ import {
   validateInput,
 } from '../utils/validate.js';
 
+test('validateInput falls back to defaults on {} and respects explicit empty storeUrls', () => {
+  const defaults = validateInput({});
+  assert.equal(defaults.targets.length, 3);
+  assert.equal(defaults.maxProducts, 30);
+  assert.equal(defaults.maxProductsPerStore, 10);
+
+  const explicitEmpty = validateInput({ storeUrls: [] });
+  assert.equal(explicitEmpty.targets.length, 0);
+});
+
 test('validateInput normalizes storeUrls, inline collections, and deduplicates', () => {
   const opts = validateInput({
     storeUrls: [

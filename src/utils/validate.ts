@@ -96,29 +96,33 @@ export function normalizeStoreTarget(rawItem: unknown, globalCollection: string 
   };
 }
 
+export const DEFAULT_STORE_URLS: readonly string[] = [
+  'https://www.allbirds.com',
+  'https://www.tentree.com',
+  'https://colourpop.com',
+];
+
 export function validateInput(rawInput: ShopifyMonitorInput | null | undefined): ValidatedOptions {
-  if (!rawInput || typeof rawInput !== 'object') {
-    return {
-      targets: [],
-      collectionHandle: null,
-      maxProducts: 50,
-      maxProductsPerStore: null,
-      availableOnly: false,
-      onSaleOnly: false,
-      searchQuery: null,
-      tagsFilter: [],
-      includeVariants: true,
-      includeDescription: true,
-      maxDescriptionChars: 800,
-      includeCollectionsList: false,
-      useSitemapFallback: true,
-      concurrency: 3,
-      timeoutMs: 15000,
-    };
+  if (rawInput !== undefined && rawInput !== null && typeof rawInput !== 'object') {
+    throw new InputValidationError(
+      'Invalid input: expected a JSON object, e.g. {"storeUrls": ["https://www.allbirds.com"], "maxProducts": 30}.',
+    );
   }
 
-  const storeUrlsRaw = Array.isArray(rawInput.storeUrls) ? rawInput.storeUrls : [];
-  const globalCollection = normalizeCollectionHandle(rawInput.collectionHandle);
+  const input = rawInput ?? {};
+  const globalCollection = normalizeCollectionHandle(input.collectionHandle);
+  const storeUrlsRaw =
+    input.storeUrls === undefined
+      ? DEFAULT_STORE_URLS
+      : Array.isArray(input.storeUrls)
+        ? input.storeUrls
+        : null;
+
+  if (storeUrlsRaw === null) {
+    throw new InputValidationError(
+      'Invalid "storeUrls": expected an array of Shopify store URLs, e.g. ["https://www.allbirds.com"].',
+    );
+  }
 
   const targets: StoreTarget[] = [];
   const seenKeys = new Set<string>();
@@ -137,29 +141,31 @@ export function validateInput(rawInput: ShopifyMonitorInput | null | undefined):
     targets.push(target);
   }
 
-  const maxProducts = clampInteger(rawInput.maxProducts, 50, 1, 10000, 'maxProducts');
+  const maxProducts = clampInteger(input.maxProducts, 30, 1, 10000, 'maxProducts');
   const maxProductsPerStore =
-    rawInput.maxProductsPerStore === undefined || rawInput.maxProductsPerStore === null
-      ? null
-      : clampInteger(rawInput.maxProductsPerStore, 50, 1, 10000, 'maxProductsPerStore');
+    input.maxProductsPerStore === undefined || input.maxProductsPerStore === null
+      ? input.storeUrls === undefined
+        ? 10
+        : null
+      : clampInteger(input.maxProductsPerStore, 10, 1, 10000, 'maxProductsPerStore');
 
   const maxDescriptionChars = clampInteger(
-    rawInput.maxDescriptionChars,
+    input.maxDescriptionChars,
     800,
     0,
     5000,
     'maxDescriptionChars',
   );
-  const concurrency = clampInteger(rawInput.concurrency, 3, 1, 10, 'concurrency');
-  const timeoutMs = clampInteger(rawInput.timeoutMs, 15000, 3000, 30000, 'timeoutMs');
+  const concurrency = clampInteger(input.concurrency, 3, 1, 10, 'concurrency');
+  const timeoutMs = clampInteger(input.timeoutMs, 15000, 3000, 30000, 'timeoutMs');
 
   const searchQuery =
-    typeof rawInput.searchQuery === 'string' && rawInput.searchQuery.trim().length > 0
-      ? rawInput.searchQuery.trim().toLowerCase()
+    typeof input.searchQuery === 'string' && input.searchQuery.trim().length > 0
+      ? input.searchQuery.trim().toLowerCase()
       : null;
 
-  const tagsFilter = Array.isArray(rawInput.tagsFilter)
-    ? rawInput.tagsFilter
+  const tagsFilter = Array.isArray(input.tagsFilter)
+    ? input.tagsFilter
         .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
         .map((t) => t.trim().toLowerCase())
     : [];
@@ -169,15 +175,15 @@ export function validateInput(rawInput: ShopifyMonitorInput | null | undefined):
     collectionHandle: globalCollection,
     maxProducts,
     maxProductsPerStore,
-    availableOnly: rawInput.availableOnly === true,
-    onSaleOnly: rawInput.onSaleOnly === true,
+    availableOnly: input.availableOnly === true,
+    onSaleOnly: input.onSaleOnly === true,
     searchQuery,
     tagsFilter,
-    includeVariants: rawInput.includeVariants !== false,
-    includeDescription: rawInput.includeDescription !== false,
+    includeVariants: input.includeVariants !== false,
+    includeDescription: input.includeDescription !== false,
     maxDescriptionChars,
-    includeCollectionsList: rawInput.includeCollectionsList === true,
-    useSitemapFallback: rawInput.useSitemapFallback !== false,
+    includeCollectionsList: input.includeCollectionsList === true,
+    useSitemapFallback: input.useSitemapFallback !== false,
     concurrency,
     timeoutMs,
   };

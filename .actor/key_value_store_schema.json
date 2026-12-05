@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Run Summary & Store Health Key-Value Store Schema",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Structured Shopify catalog run summary including store health reports, on-sale counts, stock counts, and peak memory telemetry.",
+      "keyPrefix": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

@@ -32,8 +32,8 @@
       "title": "Max Products (Total Cost Cap)",
       "type": "integer",
       "description": "Maximum total unique products to extract across all stores. Acts as a strict Pay-Per-Event spending cap ($0.001 / product).",
-      "default": 50,
-      "prefill": 50,
+      "default": 30,
+      "prefill": 30,
       "minimum": 1,
       "maximum": 10000
     },
@@ -41,6 +41,8 @@
       "title": "Max Products Per Store (Optional)",
       "type": "integer",
       "description": "Optional per-store cap so a single large catalog does not exhaust maxProducts before other stores are scraped.",
+      "default": 10,
+      "prefill": 10,
       "minimum": 1,
       "maximum": 10000
     },

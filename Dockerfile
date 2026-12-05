@@ -16,4 +16,4 @@ RUN npm --quiet set progress=false \
 COPY --from=builder /usr/src/app/dist ./dist
 COPY .actor ./.actor
 
-CMD ["npm", "start"]
+CMD ["node", "--max-old-space-size=88", "dist/main.js"]

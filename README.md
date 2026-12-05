@@ -4,7 +4,7 @@ Extract full product catalogs, variant pricing, `compare_at_price` discounts, li
 
 Priced at **\$1.00 per 1,000 products** (`$0.001 / product`, **\$0 start fee**), built by **Apex Automation Labs** for **e-commerce price intelligence**, **competitor MAP & discount tracking**, **inventory/restock alerts**, **n8n / Make.com automations**, and **AI Agents via Apify MCP**.
 
-### Verified Apify Cloud Benchmark (128 MB RAM)
+## Verified Apify Cloud Benchmark (128 MB RAM)
 - **Live Cloud Run (`yADf3XI4rONMIeTop`):** Extracted 30 normalized products across 3 live Shopify stores (`colourpop.com`, `allbirds.com`, `tentree.com`) in **2.59s total** (**664 ms** extraction time).
 - **Memory Footprint:** **54.1 MB peak RAM** (`34.5 MB` average) inside a `128 MB` container.
 - **Compute Efficiency:** **`0.00009007` Compute Units** (`~0.0030 CU / 1,000 products`, **\$0.000276** platform cost, **99.1%+ net compute margin**).
@@ -45,8 +45,8 @@ Click **Start** immediately with the pre-configured defaults, or customize:
     "https://www.tentree.com",
     "https://colourpop.com"
   ],
-  "maxProducts": 50,
-  "maxProductsPerStore": 20,
+  "maxProducts": 30,
+  "maxProductsPerStore": 10,
   "availableOnly": false,
   "onSaleOnly": false,
   "includeVariants": true,
@@ -61,14 +61,18 @@ Click **Start** immediately with the pre-configured defaults, or customize:
 ### Key Input Parameters
 - **`storeUrls`** *(required)*: Store domains (`allbirds.com`), full URLs (`https://www.tentree.com`), or direct collection URLs (`https://www.brooklinen.com/collections/best-sellers-shop`). Normalized and deduplicated automatically.
 - **`collectionHandle`** *(optional)*: Global collection handle (e.g. `sale`, `best-sellers`) to query `/collections/{handle}/products.json`.
-- **`maxProducts`** *(default `50`, max `10000`)*: Strict Pay-Per-Event spending cap across the entire run.
-- **`maxProductsPerStore`** *(optional)*: Caps products extracted per store across multi-store batches.
+- **`maxProducts`** *(default `30`, max `10000`)*: Strict Pay-Per-Event spending cap across the entire run.
+- **`maxProductsPerStore`** *(default `10`, optional)*: Caps products extracted per store across multi-store batches.
 - **`availableOnly` / `onSaleOnly`**: Filter for in-stock or discounted items (`compareAtPrice > price`) before pushing and charging.
 - **`searchQuery` / `tagsFilter`**: Case-insensitive keyword and tag filtering.
 
 ---
 
-## Sample Output JSON (Verified Live Cloud Run)
+## Output Fields & Dataset Overview
+
+Every extracted product is pushed to the default dataset with a built-in **Shopify Catalog & Price Monitor** table view (`Store`, `Product`, `Vendor`, `Currency`, `Price`, `Compare At`, `On Sale`, `Discount %`, `In Stock`, `Variants`, `URL`), plus a structured `RUN_SUMMARY` record in the Key-Value Store.
+
+### Sample Output JSON (Verified Live Cloud Run)
 
 ```json
 {
@@ -190,12 +194,12 @@ Simple, predictable **Pay-Per-Event (PPE)** billing — **\$0.00 actor start fee
 
 | Products Extracted | Event Rate (`product-extracted`) | Estimated Total Cost |
 |---:|---:|---:|
-| **20 products** (Quick Test) | \$0.001 / product | **\$0.02** |
-| **50 products** (Default Cap) | \$0.001 / product | **\$0.05** |
+| **30 products** (Default Quick Test) | \$0.001 / product | **\$0.03** |
+| **100 products** | \$0.001 / product | **\$0.10** |
 | **1,000 products** | \$0.001 / product | **\$1.00** |
 | **10,000 products** | \$0.001 / product | **\$10.00** |
 
-*Non-Shopify / 404 stores produce `0` dataset items and incur **\$0.00** event charges; `maxProducts` and `maxProductsPerStore` enforce strict spend limits.*
+*Non-Shopify / 404 stores produce `0` dataset items and incur **$0.00** event charges; `maxProducts` and `maxProductsPerStore` enforce strict spend limits.*
 
 ---
 
@@ -214,7 +218,7 @@ Yes. Pass direct `/collections/<handle>` URLs inside `storeUrls` or set `collect
 Set `includeVariants: false` and `includeDescription: false` to keep product-level min/max pricing, discounts, currency, tags, and stock availability while stripping nested variant arrays and HTML descriptions.
 
 **5. What if I need to scrape WooCommerce, BigCommerce, Magento, or custom e-commerce stores too?**  
-Use our companion [Universal E-Commerce JSON-LD Price Scraper & Product Schema API](https://apify.com/deliberate_gratitude_shj/universal-ecommerce-schema-api) (`\$1.50 / 1k URLs`), which normalizes JSON-LD, OpenGraph, and Microdata across any storefront into one uniform schema.
+Use our companion [Universal E-Commerce JSON-LD Price Scraper & Product Schema API](https://apify.com/deliberate_gratitude_shj/universal-ecommerce-schema-api) (`$1.50 / 1k URLs`), which normalizes JSON-LD, OpenGraph, and Microdata across any storefront into one uniform schema.
 
 ---
 

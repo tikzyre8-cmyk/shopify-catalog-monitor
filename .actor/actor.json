@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "shopify-catalog-monitor",
   "title": "Shopify Public Catalog & Price Monitor",
-  "description": "Fast, zero-browser Shopify product catalog, variant pricing, compare-at-price discount, and stock availability monitor via public JSON & sitemap endpoints in 128 MB RAM with MCP-ready output.",
+  "description": "Fast, zero-browser Shopify product catalog, variant pricing, compare-at-price discount, and stock availability monitor for AI agents & MCP via public JSON & sitemap endpoints in 128 MB RAM.",
   "version": "1.0",
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
@@ -14,6 +14,7 @@
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {
-    "dataset": "./dataset_schema.json"
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
   }
 }
